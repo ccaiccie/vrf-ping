@@ -21,6 +21,9 @@ builds:
       - -s -w -X main.version={{ .Version }}
     goos: [linux, darwin]
     goarch: [amd64, arm64]
+    # Pin the amd64 baseline explicitly: release binaries must run on old
+    # KVM CPU models (qemu64), not just on whatever the build host supports.
+    goamd64: [v1]
 
 # Tarballs for the "scp and run" crowd: the binary plus LICENSE.
 archives:
